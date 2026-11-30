@@ -30,8 +30,8 @@ Copy-Item "$here\release_readme.txt" "$player\README.txt"
 Write-Host "== source"
 $files = @("README.md", "recomp.py", "ne.py", "x86.py", "dis.py", "names.py", "resdump.py", "patchlib.py", "Recomp.csproj",
   "seeds_game.txt", "seeds_loader.txt", "names_game.txt", "run_game.sh", "run_loader.sh", "autoseed.sh", "asmfn.sh",
-  "make_release.ps1", "release_readme.txt", "Play Oddballz.cmd", "Oddballz Launcher.cmd", ".gitignore", "LICENSE")
-$files += Get-ChildItem $here -Filter *.ps1 | ForEach-Object Name
+  "make_release.ps1", "release_readme.txt", "Oddballz Launcher.cmd", ".gitignore", "LICENSE")
+# (the old mouse-driven test scripts, test_*.ps1 and helpers, stay in the working folder only)
 New-Item -ItemType Directory -Force $source | Out-Null
 foreach ($f in ($files | Sort-Object -Unique)) { if (Test-Path -LiteralPath "$here\$f") { Copy-Item -LiteralPath "$here\$f" $source } }
 foreach ($dir in "runtime", "engine", "launcher") {
@@ -39,7 +39,8 @@ foreach ($dir in "runtime", "engine", "launcher") {
   Get-ChildItem "$here\$dir" -File | Where-Object { $_.Extension -in ".cs", ".xaml", ".csproj" -or $_.Name -eq "app.ico" } | Copy-Item -Destination "$source\$dir"
 }
 New-Item -ItemType Directory -Force "$source\research" | Out-Null
-Get-ChildItem "$here\research" -File | Where-Object { $_.Extension -in ".py", ".ps1", ".md" } | Copy-Item -Destination "$source\research"
+# (run_mono, run_probe, run_trace and record_breed.ps1 drove the old mouse tests and stay in the working folder)
+Get-ChildItem "$here\research" -File | Where-Object { $_.Extension -in ".py", ".ps1", ".md" -and $_.Name -notin "run_mono.ps1", "run_probe.ps1", "run_trace.ps1", "record_breed.ps1" } | Copy-Item -Destination "$source\research"
 # the breed editor guide (its screenshots are of the editor, made for the guide)
 $guide = Join-Path $here "..\Guide"
 if (Test-Path $guide) {

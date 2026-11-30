@@ -129,7 +129,7 @@ Options take effect the next time the game starts.
 selected egg: in the carton, held, wobbling, and the shell opening.
 
 > [!TIP]
-> Use a PNG of an upright egg, about **150 × 200 pixels** (3:4), on a **see-through background**. The game
+> Use a PNG of an upside-down egg, about **150 × 200 pixels** (3:4), on a **see-through background**. The game
 > shows it at about 38 × 50.
 
 ---

@@ -123,7 +123,7 @@ public sealed class InfoTab
         addRow.Children.Add(new TextBlock
         {
             Foreground = Dim, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap,
-            Text = "Recommended: a PNG of an upright egg, about 150 × 200 pixels (3:4), on a see-through background. In the game it is shown at about 38 × 50.",
+            Text = "Recommended: a PNG of an upside-down egg, about 150 × 200 pixels (3:4), on a see-through background. In the game it is shown at about 38 × 50.",
         });
         sp.Children.Add(addRow);
         sp.Children.Add(eggFrames);
