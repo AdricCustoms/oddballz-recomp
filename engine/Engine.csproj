@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The game engine for the "bring your own game" release. It contains no code or data from Oddballz:
+       on first run it recompiles the player's own ODDBALLZ.WAD (OddballzGame.exe build <game folder>)
+       into OddballzCode.dll + image.bin next to itself, and from then on loads that to play.
+       Publish as a folder (not single-file): the C# compiler needs the framework assemblies as files.
+         dotnet publish engine\Engine.csproj -c Release -r win-x64 -self-contained -o <Data\Engine> -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>OddEngine</RootNamespace>
+    <AssemblyName>OddballzGame</AssemblyName>
+    <TieredPGO>true</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon Condition="Exists('..\launcher\app.ico')">..\launcher\app.ico</ApplicationIcon>
+    <Product>Oddballz Recomp</Product>
+    <AssemblyTitle>Oddballz Recomp engine</AssemblyTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\runtime\*.cs" LogicalName="runtime/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\seeds_game.txt" LogicalName="seeds_game.txt" />
+  </ItemGroup>
+</Project>

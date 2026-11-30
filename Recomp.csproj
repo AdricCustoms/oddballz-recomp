@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet build -p:Gen=out_loader   (or out_game) -->
+  <PropertyGroup>
+    <Gen Condition="'$(Gen)' == ''">out_loader</Gen>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Recomp</RootNamespace>
+    <AssemblyName>recomp_$(Gen)</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseIntermediateOutputPath>obj\$(Gen)\</BaseIntermediateOutputPath>
+    <OutputPath>bin\$(Gen)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <TieredPGO>true</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon Condition="Exists('launcher\oddballz.ico')">launcher\oddballz.ico</ApplicationIcon>
+    <NoWarn>CS0162;CS0164;CS1717;CS0219;CS8981</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="runtime\*.cs" />
+    <Compile Include="$(Gen)\*.cs" />
+    <None Include="$(Gen)\image.bin" Link="image.bin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+# build output
+bin/
+obj/
+*/bin/
+*/obj/
+out_game/
+out_loader/
+# the game itself never goes in the repository
+game/
+*.WAD
+*.ODD
+*.ODX
+ODDZ*.DLL
+image.bin
+OddballzCode.dll
+# logs and local files
+*.log
+launcher_*.txt
+research/icons_backup_*.txt

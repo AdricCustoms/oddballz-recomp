@@ -1,0 +1,4 @@
+# near functions referenced only from the Borland start-up table
+1 07F8
+1 0896
+1 145C

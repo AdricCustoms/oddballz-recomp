@@ -1,0 +1,75 @@
+<Window x:Class="OddLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Oddballz Launcher" Width="760" Height="600" MinWidth="620" MinHeight="460"
+        Background="#2B1B4D" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="#F0A63A"/>
+            <Setter Property="Foreground" Value="#2B1B4D"/>
+            <Setter Property="BorderBrush" Value="#8A5A12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <Button x:Name="PlayButton" DockPanel.Dock="Right" Content="Play Oddballz" FontSize="18" Padding="26,12" Margin="0" Click="OnPlay"/>
+            <StackPanel>
+                <TextBlock Text="Oddballz" Foreground="#FFD27A" FontSize="30" FontWeight="Bold"/>
+                <TextBlock x:Name="SubTitle" Foreground="#C9B8F0" Text="Recompiled for modern Windows"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Play on:" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="MonitorBox" MinWidth="230" SelectionChanged="OnMonitorChanged" DropDownOpened="OnMonitorDropDown"
+                              ToolTip="The screen the playpen opens on. Fullscreen (desktop) mode uses this screen too."/>
+                    <Button Content="Options..." Click="OnOptions" Margin="10,0,0,0" Padding="12,3"
+                            ToolTip="Sound and display options"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,8">
+            <TextBlock x:Name="CountText" DockPanel.Dock="Right" Foreground="#C9B8F0" VerticalAlignment="Center"/>
+            <TextBlock Text="Breeds in the egg carton" Foreground="White" FontSize="16" FontWeight="SemiBold"/>
+        </DockPanel>
+
+        <ListBox x:Name="BreedList" Grid.Row="2" Background="#3A2766" BorderBrush="#5B44A0" Foreground="White"
+                 HorizontalContentAlignment="Stretch" SelectionChanged="OnSelection" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="4,5">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Foreground="#FFD27A" VerticalAlignment="Center" Margin="12,0,4,0"/>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Detail}" Foreground="#C9B8F0" FontSize="12"/>
+                        </StackPanel>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <WrapPanel Grid.Row="3" Margin="0,12,0,0">
+            <Button Content="Add breeds..." Click="OnAdd"/>
+            <Button x:Name="ToggleButton" Content="Disable" Click="OnToggle" IsEnabled="False"/>
+            <Button x:Name="ResetButton" Content="Reset pet..." Click="OnReset" IsEnabled="False"/>
+            <Button x:Name="DuplicateButton" Content="Duplicate..." Click="OnDuplicate" IsEnabled="False"/>
+            <Button x:Name="EditButton" Content="Edit..." Click="OnEdit" IsEnabled="False"/>
+            <Button x:Name="FolderButton" Content="Show files" Click="OnShowFiles" IsEnabled="False"/>
+            <Button Content="Open breeds folder" Click="OnOpenEggz"/>
+        </WrapPanel>
+
+        <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,12,0,0" Foreground="#C9B8F0" TextWrapping="Wrap"
+                   Text="Drop .odd / .odx files, a folder, or a .zip here to add custom Oddballz."/>
+    </Grid>
+</Window>
