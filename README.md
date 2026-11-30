@@ -4,7 +4,7 @@ A native 64-bit Windows rebuild of PF.Magic's **Oddballz** (1996), made by stati
 original 16-bit Windows 3.1 game into C#. No emulator, no compatibility mode: it runs on Windows 10 and 11
 like any modern program.
 
-![Starhonk, a breed made with the editor](Guide/images/final-34.png)
+![Oddballz Recomp](Guide/images/running.png)
 
 **This project contains no Oddballz code, art or sound.** The engine rebuilds the game from your own copy
 the first time it runs.
@@ -13,7 +13,7 @@ the first time it runs.
 
 - **Plays the original game natively**, including its own sounds (through a rewritten version of the 1996
   WaveMix sound mixer).
-- **Desktop mode for today's Windows.** The game's "Fullscreen" mode lets your Oddballz roam over your real
+- **Desktop mode for modern Windows.** The game's "Fullscreen" mode lets your Oddballz roam over your real
   desktop: clicks go through to your programs, and the pets stay on top.
 - **A launcher** (`Oddballz.exe`): play on any monitor, add, disable and reset breeds, and set options.
   - Sound on/off, volume, and keep playing in the background.
