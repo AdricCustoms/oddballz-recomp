@@ -40,7 +40,7 @@ jobs:
             release/Oddballz Recomp/Data/Engine/OddballzGame.exe
 
       - name: Keep the zip with this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Oddballz Recomp
           path: release/Oddballz Recomp.zip
