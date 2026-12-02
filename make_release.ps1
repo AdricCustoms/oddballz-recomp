@@ -21,7 +21,8 @@ Get-ChildItem "$player\Data\Engine" -Include *.pdb, OddballzCode.dll, image.bin,
 Write-Host "== launcher"
 $tmp = Join-Path $env:TEMP ("oddlauncher-" + [guid]::NewGuid())
 dotnet publish "$here\launcher\Launcher.csproj" -c Release -r win-x64 --self-contained true -nologo -v q -p:PublishSingleFile=true `
-  -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:AssemblyName=Oddballz -p:ApplicationIcon=oddballz-r.ico -o $tmp
+  -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:AssemblyName=Oddballz -o $tmp
+# (the icon is chosen in Launcher.csproj: oddballz-r.ico where it exists, otherwise app.ico, the one in the repository)
 if ($LASTEXITCODE) { throw "launcher publish failed" }
 Copy-Item "$tmp\Oddballz.exe" $player
 Remove-Item -Recurse -Force $tmp
@@ -42,12 +43,17 @@ New-Item -ItemType Directory -Force "$source\research" | Out-Null
 # (run_mono, run_probe, run_trace and record_breed.ps1 drove the old mouse tests and stay in the working folder)
 Get-ChildItem "$here\research" -File | Where-Object { $_.Extension -in ".py", ".ps1", ".md" -and $_.Name -notin "run_mono.ps1", "run_probe.ps1", "run_trace.ps1", "record_breed.ps1" } | Copy-Item -Destination "$source\research"
 # the breed editor guide (its screenshots are of the editor, made for the guide)
-$guide = Join-Path $here "..\Guide"
+$guide = Join-Path $here "Guide"                                   # in the repository: next to this script
+if (-not (Test-Path "$guide\images")) { $guide = Join-Path $here "..\Guide" }   # in the working folder: one level up
 if (Test-Path $guide) {
   New-Item -ItemType Directory -Force "$source\Guide\images" | Out-Null
   Get-ChildItem $guide -File -Filter *.md | Copy-Item -Destination "$source\Guide"
   Get-ChildItem "$guide\images" -File -Filter *.png | Copy-Item -Destination "$source\Guide\images"
 } else { Write-Warning "no Guide folder next to the source: the guide is left out" }
+if (Test-Path "$here\.github\workflows") {
+  New-Item -ItemType Directory -Force "$source\.github\workflows" | Out-Null
+  Copy-Item "$here\.github\workflows\*.yml" "$source\.github\workflows"
+}
 
 Write-Host "== checking that no game files slipped in"
 $game = "*.WAD", "*.ODD", "*.ODX", "ODDZ*.DLL", "ODDBALLZ.EXE", "*.FLH", "*.FLM", "*.SCP", "*.LNZ", "*.RDB", "*.SDB", "*.BMP", "*.WAV", "image.bin", "OddballzCode.dll", "oddballz.ico", "*.png"

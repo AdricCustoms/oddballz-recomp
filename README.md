@@ -34,6 +34,17 @@ the first time it runs.
 Made for Oddballz 1.0 for Windows 3.1/95; other versions may not work. The game may ask for its serial
 number: it's on the CD sleeve, or in an old install's `ODDBALLZ.INI` (`Serial Number=`).
 
+### Checking a download
+
+Releases are built by GitHub itself, by this repository's [release workflow](.github/workflows/release.yml),
+straight from the public source, and each comes with a signed
+[build attestation](https://github.com/AdricCustoms/oddballz-recomp/attestations). To confirm that your zip is
+exactly what that workflow built, with the [GitHub CLI](https://cli.github.com/):
+
+```powershell
+gh attestation verify "Oddballz.Recomp.zip" --repo AdricCustoms/oddballz-recomp
+```
+
 ## Making breeds
 
 The **[breed editor guide](Guide/README.md)** walks through making Starhonk step by step, and its
@@ -41,7 +52,7 @@ The **[breed editor guide](Guide/README.md)** walks through making Starhonk step
 
 ## Building from source
 
-You need the **.NET 9 SDK** on Windows. Python 3 is only needed for the original research tools.
+You need the **.NET 10 SDK** on Windows. Python 3 is only needed for the original research tools.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File make_release.ps1 -Out ..\release
@@ -52,7 +63,9 @@ That builds both downloads into `..\release`:
 - **Oddballz Recomp**: `Oddballz.exe` plus `Data\Engine`, and a `.zip` of it.
 - **Oddballz Recomp source**: this repository's files, and a `.zip` of it.
 
-The script checks that no game files slipped into either one.
+The script checks that no game files slipped into either one. The
+[release workflow](.github/workflows/release.yml) runs the same script on GitHub when a version tag
+(`v1.0.1`, ...) is pushed, and attaches the player zip to that release.
 
 ## Repository layout
 
@@ -66,6 +79,7 @@ The script checks that no game files slipped into either one.
 | `research/` | Research tools and notes, including `BEHAVIOUR_NOTES.md` (how the game's behaviour, breeds and desktop mode work). |
 | `Guide/` | The breed editor guide. |
 | `make_release.ps1` | Builds the two downloads. |
+| `.github/workflows/` | `release.yml`: builds the player download on GitHub, with a build attestation. |
 
 ## How the hard parts work
 

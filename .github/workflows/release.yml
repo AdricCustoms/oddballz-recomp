@@ -1,0 +1,76 @@
+# Builds the player download on GitHub's own Windows machine, from the code in this repository, and records a
+# signed build attestation: proof that the zip (and the Oddballz.exe and engine inside it) came from this
+# workflow and this commit, not from someone's own computer. Check a download with the GitHub CLI:
+#   gh attestation verify "Oddballz.Recomp.zip" --repo AdricCustoms/oddballz-recomp
+#
+# Pushing a version tag (git tag v1.0.1, git push origin v1.0.1) builds it and attaches the zip to that release.
+# "Run workflow" on the Actions tab builds it without releasing; the zip is under the run's artifacts.
+name: Build release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write       # create the release and upload the zip
+  id-token: write       # sign the attestation
+  attestations: write   # store the attestation
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build the downloads
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File make_release.ps1 -Out release
+
+      - name: Record the build attestation
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            release/Oddballz Recomp.zip
+            release/Oddballz Recomp/Oddballz.exe
+            release/Oddballz Recomp/Data/Engine/OddballzGame.exe
+
+      - name: Keep the zip with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: Oddballz Recomp
+          path: release/Oddballz Recomp.zip
+          if-no-files-found: error
+
+      - name: Attach the zip to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp "release/Oddballz Recomp.zip" Oddballz.Recomp.zip
+          sha=$(sha256sum Oddballz.Recomp.zip | cut -d' ' -f1)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Oddballz.Recomp.zip --clobber
+          else
+            cat > notes.md <<NOTES
+          **You need your own copy of Oddballz.** This download contains no Oddballz code, art or sound. On first start it asks for your Oddballz folder (the one with \`ODDBALLZ.WAD\`), copies it into \`Data\Game\` and rebuilds the game from it. Made for Oddballz 1.0 for Windows 3.1/95.
+
+          ## How to play
+          1. Download **Oddballz.Recomp.zip** below and unzip it anywhere.
+          2. Start \`Oddballz.exe\` and choose your Oddballz folder.
+          3. Press **Play Oddballz**.
+
+          ## Built by GitHub
+          This zip was built by this repository's [release workflow](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) from commit ${{ github.sha }}, with a signed build attestation.
+          SHA-256: \`$sha\`. To check a download: \`gh attestation verify Oddballz.Recomp.zip --repo ${{ github.repository }}\`
+
+          Built with substantial help from AI; see the [AI disclosure](https://github.com/${{ github.repository }}#ai-disclosure).
+          NOTES
+            gh release create "$TAG" Oddballz.Recomp.zip --title "Oddballz Recomp ${TAG#v}" --notes-file notes.md
+          fi
