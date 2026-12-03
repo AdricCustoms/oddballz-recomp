@@ -8,7 +8,7 @@
     <AssemblyName>OddballzLauncher</AssemblyName>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- oddballz-r.ico: the game's own egg icon with an "R" and a glow added; oddballz.ico: the game's icon as it was;
-         app.ico: an original icon, used when the others are absent (they are not in the source release) -->
+         app.ico: an original icon, used when the others are absent (oddballz.ico is not in the repository) -->
     <ApplicationIcon Condition="'$(ApplicationIcon)' == '' And Exists('oddballz-r.ico')">oddballz-r.ico</ApplicationIcon>
     <ApplicationIcon Condition="'$(ApplicationIcon)' == '' And Exists('oddballz.ico')">oddballz.ico</ApplicationIcon>
     <ApplicationIcon Condition="'$(ApplicationIcon)' == ''">app.ico</ApplicationIcon>

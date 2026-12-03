@@ -22,7 +22,7 @@ Write-Host "== launcher"
 $tmp = Join-Path $env:TEMP ("oddlauncher-" + [guid]::NewGuid())
 dotnet publish "$here\launcher\Launcher.csproj" -c Release -r win-x64 --self-contained true -nologo -v q -p:PublishSingleFile=true `
   -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:AssemblyName=Oddballz -o $tmp
-# (the icon is chosen in Launcher.csproj: oddballz-r.ico where it exists, otherwise app.ico, the one in the repository)
+# (the icon is chosen in Launcher.csproj: oddballz-r.ico, the egg icon with an "R", which is in the repository)
 if ($LASTEXITCODE) { throw "launcher publish failed" }
 Copy-Item "$tmp\Oddballz.exe" $player
 Remove-Item -Recurse -Force $tmp
@@ -37,7 +37,7 @@ New-Item -ItemType Directory -Force $source | Out-Null
 foreach ($f in ($files | Sort-Object -Unique)) { if (Test-Path -LiteralPath "$here\$f") { Copy-Item -LiteralPath "$here\$f" $source } }
 foreach ($dir in "runtime", "engine", "launcher") {
   New-Item -ItemType Directory -Force "$source\$dir" | Out-Null
-  Get-ChildItem "$here\$dir" -File | Where-Object { $_.Extension -in ".cs", ".xaml", ".csproj" -or $_.Name -eq "app.ico" } | Copy-Item -Destination "$source\$dir"
+  Get-ChildItem "$here\$dir" -File | Where-Object { $_.Extension -in ".cs", ".xaml", ".csproj" -or $_.Name -in "app.ico", "oddballz-r.ico" } | Copy-Item -Destination "$source\$dir"
 }
 New-Item -ItemType Directory -Force "$source\research" | Out-Null
 # (run_mono, run_probe, run_trace and record_breed.ps1 drove the old mouse tests and stay in the working folder)
