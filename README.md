@@ -97,6 +97,11 @@ The script checks that no game files slipped into either one. The
 - **Sound:** the game plays in-memory WAV files through WaveMix. `runtime/Sound.cs` decodes them and mixes
   8 channels into a `waveOut` stream on a background thread.
 
+## Thanks
+
+Thanks to **Dvir01** for helpful tips: building the releases on GitHub with a build attestation, so anyone can
+check that the download matches the source, and moving the project to .NET 10.
+
 ## AI disclosure
 
 This project was built with substantial help from AI. The recompiler, runtime, engine, launcher, breed editor,
