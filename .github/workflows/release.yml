@@ -55,10 +55,7 @@ jobs:
         run: |
           cp "release/Oddballz Recomp.zip" Oddballz.Recomp.zip
           sha=$(sha256sum Oddballz.Recomp.zip | cut -d' ' -f1)
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" Oddballz.Recomp.zip --clobber
-          else
-            cat > notes.md <<NOTES
+          cat > notes.md <<NOTES
           **You need your own copy of Oddballz.** This download contains no Oddballz code, art or sound. On first start it asks for your Oddballz folder (the one with \`ODDBALLZ.WAD\`), copies it into \`Data\Game\` and rebuilds the game from it. Made for Oddballz 1.0 for Windows 3.1/95.
 
           ## How to play
@@ -72,5 +69,13 @@ jobs:
 
           Built with substantial help from AI; see the [AI disclosure](https://github.com/${{ github.repository }}#ai-disclosure).
           NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # an existing release (a moved tag): replace its zips and notes, keep its title
+            for old in $(gh release view "$TAG" --json assets --jq '.assets[].name | select(endswith(".zip"))'); do
+              gh release delete-asset "$TAG" "$old" --yes
+            done
+            gh release upload "$TAG" Oddballz.Recomp.zip
+            gh release edit "$TAG" --notes-file notes.md
+          else
             gh release create "$TAG" Oddballz.Recomp.zip --title "Oddballz Recomp ${TAG#v}" --notes-file notes.md
           fi
